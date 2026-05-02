@@ -1,0 +1,148 @@
+{% extends 'produk/base.html' %}
+{% block title %}Beranda{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .hero {
+        min-height: 70vh;
+        display: flex; flex-direction: column;
+        justify-content: center;
+        position: relative;
+        padding: 4rem 0;
+    }
+    .hero-eyebrow {
+        font-size: 0.8rem; font-weight: 600; letter-spacing: 0.15em;
+        text-transform: uppercase; color: var(--accent);
+        margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+        font-family: var(--font-head);
+        font-size: clamp(2.5rem, 7vw, 5rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -2px;
+        margin-bottom: 1.5rem;
+    }
+    .hero h1 .highlight {
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .hero-desc {
+        color: var(--text2); font-size: 1.1rem; max-width: 500px;
+        margin-bottom: 2rem; font-weight: 300;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-bg {
+        position: absolute; right: -2rem; top: 50%;
+        transform: translateY(-50%);
+        font-size: 18rem; opacity: 0.04;
+        pointer-events: none; user-select: none;
+    }
+
+    .stats-bar {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 1px; background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: 16px; overflow: hidden;
+        margin: 3rem 0;
+    }
+    .stat-item {
+        background: var(--bg2);
+        padding: 1.5rem; text-align: center;
+    }
+    .stat-num {
+        font-family: var(--font-head);
+        font-size: 2.5rem; font-weight: 800;
+        color: var(--accent);
+    }
+    .stat-label { color: var(--text2); font-size: 0.85rem; margin-top: 0.25rem; }
+
+    .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+    }
+    .prod-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 16px; padding: 1.5rem;
+        text-decoration: none; color: inherit;
+        display: block;
+        transition: all 0.25s;
+        position: relative;
+        overflow: hidden;
+    }
+    .prod-card::before {
+        content: '';
+        position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        opacity: 0; transition: opacity 0.25s;
+    }
+    .prod-card:hover { transform: translateY(-4px); border-color: rgba(108,99,255,0.3); }
+    .prod-card:hover::before { opacity: 1; }
+    .prod-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .prod-nama {
+        font-family: var(--font-head);
+        font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .prod-kategori {
+        font-size: 0.75rem; color: var(--text2); margin-bottom: 0.75rem;
+    }
+    .prod-harga {
+        font-family: var(--font-head);
+        font-size: 1.1rem; font-weight: 700;
+        color: var(--accent3);
+    }
+    .view-all {
+        text-align: center; margin-top: 2.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="hero-eyebrow">🛒 Toko Elektronik Terpercaya</p>
+    <h1>Temukan Gadget<br><span class="highlight">Impianmu Disini</span></h1>
+    <p class="hero-desc">Koleksi elektronik premium pilihan — dari laptop hingga kamera, semuanya tersedia dengan harga terbaik dan kualitas terjamin.</p>
+    <div class="hero-actions">
+        <a href="/produk/" class="btn btn-primary">Lihat Semua Produk →</a>
+        <a href="/kontak/" class="btn btn-outline">Hubungi Kami</a>
+    </div>
+    <div class="hero-bg">🛍</div>
+</section>
+
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="stat-num">{{ total_produk }}+</div>
+        <div class="stat-label">Produk Tersedia</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">{{ kategori_list|length }}</div>
+        <div class="stat-label">Kategori</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Produk Original</div>
+    </div>
+</div>
+
+<div>
+    <h2 class="section-title">✨ Produk Unggulan</h2>
+    <div class="featured-grid">
+        {% for produk in produk_unggulan %}
+        <a href="/produk/{{ produk.id }}/" class="prod-card">
+            <span class="prod-emoji">{{ produk.emoji }}</span>
+            <div class="prod-nama">{{ produk.nama }}</div>
+            <div class="prod-kategori">{{ produk.kategori }}</div>
+            <div class="prod-harga">Rp {{ produk.harga|floatformat:0 }}</div>
+        </a>
+        {% endfor %}
+    </div>
+    <div class="view-all">
+        <a href="/produk/" class="btn btn-outline">Lihat Semua Produk →</a>
+    </div>
+</div>
+{% endblock %}

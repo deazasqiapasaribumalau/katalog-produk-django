@@ -1,0 +1,176 @@
+{% extends 'produk/base.html' %}
+{% block title %}Kontak{% endblock %}
+
+{% block extra_styles %}
+<style>
+    .page-header { margin-bottom: 2.5rem; }
+    .page-header h1 {
+        font-family: var(--font-head);
+        font-size: 2.5rem; font-weight: 800;
+        letter-spacing: -1.5px;
+    }
+    .page-header p { color: var(--text2); margin-top: 0.5rem; }
+
+    .kontak-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    @media(max-width:768px) { .kontak-grid { grid-template-columns: 1fr; } }
+
+    .kontak-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 20px; padding: 2rem;
+    }
+    .kontak-card h2 {
+        font-family: var(--font-head);
+        font-size: 1.15rem; font-weight: 700;
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .info-item {
+        display: flex; align-items: flex-start; gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+    .info-icon {
+        width: 40px; height: 40px;
+        background: rgba(108,99,255,0.15);
+        border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.1rem; flex-shrink: 0;
+    }
+    .info-label { font-size: 0.75rem; color: var(--text2); margin-bottom: 0.2rem; }
+    .info-value { font-weight: 500; font-size: 0.95rem; }
+
+    .jam-table { width: 100%; }
+    .jam-row {
+        display: flex; justify-content: space-between;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.875rem;
+    }
+    .jam-row:last-child { border-bottom: none; }
+    .jam-hari { color: var(--text2); }
+    .jam-waktu { font-weight: 500; }
+    .jam-tutup { color: var(--accent2); }
+
+    .sosmed-grid { display: flex; flex-direction: column; gap: 0.75rem; }
+    .sosmed-item {
+        display: flex; align-items: center; gap: 1rem;
+        padding: 0.75rem 1rem;
+        background: var(--bg3);
+        border-radius: 12px;
+        font-size: 0.875rem;
+    }
+    .sosmed-platform { color: var(--text2); min-width: 80px; }
+    .sosmed-handle { font-weight: 600; color: var(--accent); }
+
+    .map-placeholder {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 20px; padding: 3rem 2rem;
+        text-align: center;
+        grid-column: 1 / -1;
+    }
+    .map-placeholder .emoji { font-size: 3rem; display: block; margin-bottom: 1rem; }
+    .map-placeholder p { color: var(--text2); font-size: 0.9rem; max-width: 400px; margin: 0 auto; }
+    .map-placeholder strong { color: var(--text); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📬 Hubungi <span class="text-accent">Kami</span></h1>
+    <p>Kami siap membantu Anda — jangan ragu untuk menghubungi kami</p>
+</div>
+
+<div class="kontak-grid">
+    <!-- Info Kontak -->
+    <div class="kontak-card">
+        <h2>📍 Informasi Kontak</h2>
+        <div class="info-item">
+            <div class="info-icon">🏪</div>
+            <div>
+                <div class="info-label">Nama Toko</div>
+                <div class="info-value">{{ nama_toko }}</div>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+                <div class="info-label">Alamat</div>
+                <div class="info-value">{{ alamat }}</div>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">📧</div>
+            <div>
+                <div class="info-label">Email</div>
+                <div class="info-value">{{ email }}</div>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+                <div class="info-label">Telepon</div>
+                <div class="info-value">{{ telepon }}</div>
+            </div>
+        </div>
+        <div class="info-item" style="margin-bottom:0;">
+            <div class="info-icon">💬</div>
+            <div>
+                <div class="info-label">WhatsApp</div>
+                <div class="info-value">{{ whatsapp }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jam Operasional -->
+    <div class="kontak-card">
+        <h2>🕐 Jam Operasional</h2>
+        <div class="jam-table">
+            {% for jam in jam_operasional %}
+            <div class="jam-row">
+                <span class="jam-hari">{{ jam.hari }}</span>
+                {% if 'Tutup' in jam.jam %}
+                    <span class="jam-tutup">{{ jam.jam }}</span>
+                {% else %}
+                    <span class="jam-waktu">{{ jam.jam }}</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <div style="margin-top:1.5rem;">
+            <h2 style="border-top:none;padding-top:0;margin-top:0;">🌐 Media Sosial</h2>
+            <div class="sosmed-grid" style="margin-top:1rem;">
+                <div class="sosmed-item">
+                    <span>📷</span>
+                    <span class="sosmed-platform">Instagram</span>
+                    <span class="sosmed-handle">{{ sosmed.instagram }}</span>
+                </div>
+                <div class="sosmed-item">
+                    <span>🐦</span>
+                    <span class="sosmed-platform">Twitter/X</span>
+                    <span class="sosmed-handle">{{ sosmed.twitter }}</span>
+                </div>
+                <div class="sosmed-item">
+                    <span>👥</span>
+                    <span class="sosmed-platform">Facebook</span>
+                    <span class="sosmed-handle">{{ sosmed.facebook }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lokasi -->
+    <div class="map-placeholder">
+        <span class="emoji">🗺️</span>
+        <p>
+            <strong>{{ alamat }}</strong><br><br>
+            Kunjungi toko kami untuk pengalaman berbelanja langsung. Tim kami siap membantu Anda memilih produk yang tepat sesuai kebutuhan dan anggaran.
+        </p>
+    </div>
+</div>
+{% endblock %}
